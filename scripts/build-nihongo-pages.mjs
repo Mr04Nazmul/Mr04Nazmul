@@ -6,21 +6,25 @@ const root = '/nihongo-path/';
 const icon = site + root + 'assets/icon.png';
 const play = 'https://play.google.com/store/apps/details?id=online.devnazu.books';
 const { algorithms } = JSON.parse(await readFile('discoverability/npale-content.json', 'utf8'));
+const guide = JSON.parse(await readFile('discoverability/app-selection-guide.json', 'utf8'));
+const tagline = 'Japanese N5–N1 in Bangla (Android)';
 const locales = ['bn', 'en', 'ja'];
 const languageNames = ['বাংলা', 'English', '日本語'];
-const routes = ['', 'adaptive-learning-engine', 'features', 'technical-documentation', 'changelog', 'faq'];
+const routes = ['', 'adaptive-learning-engine', 'features', 'technical-documentation', 'changelog', 'faq', 'choosing-a-japanese-learning-app'];
 const titles = [
-  ['অ্যাপ পরিচিতি', 'অ্যাডাপ্টিভ লার্নিং ইঞ্জিন', 'অ্যাপের ফিচার', 'কারিগরি নথি', 'সংস্করণ ও পরিবর্তন', 'সাধারণ প্রশ্ন'],
-  ['App overview', 'Adaptive Learning Engine', 'App features', 'Technical documentation', 'Changelog', 'Frequently asked questions'],
+  ['অ্যাপ পরিচিতি', 'অ্যাডাপ্টিভ লার্নিং ইঞ্জিন', 'অ্যাপের ফিচার', 'কারিগরি নথি', 'সংস্করণ ও পরিবর্তন', 'সাধারণ প্রশ্ন', guide.bn.title],
+  ['App overview', 'Adaptive Learning Engine', 'App features', 'Technical documentation', 'Changelog', 'Frequently asked questions', guide.en.title],
   ['アプリ概要', '適応学習エンジン', 'アプリの機能', '技術資料', 'バージョン履歴', 'よくある質問'],
 ];
 const write = (path, text) => writeFile(join('dist', path), text);
 const url = (page, language) => root + (routes[page] ? routes[page] + '/' : '') + (language ? locales[language] + '/' : '');
+const availablePages = language => routes.map((_, page) => page).filter(page => page !== 6 || language !== 2);
+const localizedRoutes = page => locales.map((lang, i) => [lang, i]).filter(([, i]) => availablePages(i).includes(page));
 const links = (language, pages) => pages.map(page =>
   '<a href="' + url(page, language) + '">' + titles[language][page] + '</a>').join(' ');
-const languages = page => locales.map((lang, i) => '<a lang="' + lang + '" hreflang="' + lang + '" href="' + url(page, i) + '">' + languageNames[i] + '</a>').join(' ');
-const alternate = page => [...locales, 'x-default'].map((lang, i) =>
-  '<link rel="alternate" hreflang="' + lang + '" href="' + site + url(page, i === 3 ? 1 : i) + '">').join('\n');
+const languages = page => localizedRoutes(page).map(([lang, i]) => '<a lang="' + lang + '" hreflang="' + lang + '" href="' + url(page, i) + '">' + languageNames[i] + '</a>').join(' ');
+const alternate = page => [...localizedRoutes(page), ['x-default', 1]].map(([lang, i]) =>
+  '<link rel="alternate" hreflang="' + lang + '" href="' + site + url(page, i) + '">').join('\n');
 const compact = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const engineSummary = [
   'Nihongo Path Books-এর স্মার্ট রিভিউতে FSRS আগের উত্তর থেকে পরের রিভিউয়ের সময় ঠিক করে। Daily Smart Study উত্তর ও পাঠের পূর্বশর্ত দেখে পরের অনুশীলন বেছে নেয়। নিচে ১৪টি উপাদানের কাজ ও চালু হওয়ার শর্ত দেখুন।',
@@ -48,33 +52,48 @@ const release = [
   '調査した開発版には制限時間付き筆記模試、アプリ再起動後の学習モデル復元、ワーカーでの通知時刻推定が含まれます。',
 ];
 const questions = [
-  ['Nihongo Path Books কী?', '১৪টি উপাদান কি সবাই ব্যবহার করতে পারে?', 'ইন্টারনেট ছাড়া সব ফিচার চলবে?', 'লেখার বোর্ড কী মূল্যায়ন করে?'],
-  ['What is Nihongo Path Books?', 'Are all 14 NPALE components available to every learner?', 'Do all features work offline?', 'What does the writing board assess?'],
-  ['Nihongo Path Booksとは？', 'NPALEの14項目は誰でも使えますか？', '全機能をオフラインで使えますか？', '書き取りボードは何を評価しますか？'],
+  ['Nihongo Path Books কী?', '১৪টি উপাদান কি সবাই ব্যবহার করতে পারে?', 'ইন্টারনেট ছাড়া সব ফিচার চলবে?', 'লেখার বোর্ড কী মূল্যায়ন করে?', 'বাংলায় JLPT N5–N1 শেখার অ্যাপটি কি ফ্রি?'],
+  ['What is Nihongo Path Books?', 'Are all 14 NPALE components available to every learner?', 'Do all features work offline?', 'What does the writing board assess?', 'Is this Bengali JLPT N5–N1 app free?'],
+  ['Nihongo Path Booksとは？', 'NPALEの14項目は誰でも使えますか？', '全機能をオフラインで使えますか？', '書き取りボードは何を評価しますか？', 'アプリを無料で利用できますか？'],
 ];
 const paragraphs = rows => rows.map(row => '<p>' + row + '</p>').join('\n');
 const navLabels = [['ভাষা', 'অ্যাপের পেজ', 'বিস্তারিত তথ্য'], ['Languages', 'App pages', 'App documentation'], ['言語', 'アプリ関連ページ', 'アプリ資料']];
 const org = { '@type': 'Organization', '@id': site + '/#devnazu', name: 'DevNazu', url: site + '/' };
 const website = { '@type': 'WebSite', '@id': site + '/#website', name: 'DevNazu', url: site + '/' };
+const freeDownload = [
+  'অ্যাপটি Google Play থেকে বিনামূল্যে ইনস্টল করা যায়।',
+  'The app is free to install from Google Play.',
+  'Google Playから無料でインストールできます。',
+];
 const app = {
-  '@type': 'SoftwareApplication', '@id': site + root + '#app', name: 'Nihongo Path Books',
+  '@type': 'MobileApplication', '@id': site + root + '#app', name: 'Nihongo Path Books',
   url: site + root, operatingSystem: 'Android', applicationCategory: 'EducationalApplication',
-  installUrl: play, image: icon, publisher: { '@id': org['@id'] },
+  installUrl: play, sameAs: play, image: icon, publisher: { '@id': org['@id'] },
+  identifier: 'online.devnazu.books', softwareVersion: '1.20.3', slogan: tagline,
+  offers: { '@type': 'Offer', price: '0', url: play },
 };
-const answer = i => [features[i][0], scope[i], features[i][1] + ' ' + features[i][2], algorithms[5][i + 1]];
+const answer = i => [features[i][0], scope[i], features[i][1] + ' ' + features[i][2], algorithms[5][i + 1], freeDownload[i] + ' ' + features[i][1]];
 
 for (const [language, lang] of locales.entries()) {
   const landing = url(0, language);
   const previous = await readFile(join('dist', landing, 'index.html'), 'utf8');
-  await write(landing + 'index.html', previous.replace('</main>',
+  const pageSchema = { ...app, '@context': 'https://schema.org',
+    description: features[language][0], publisher: org,
+    screenshot: [...previous.matchAll(/<img src="([^"]+)"[^>]+loading="lazy"/g)].map(match => match[1]),
+  };
+  await write(landing + 'index.html', previous
+    .replace(/(<script type="application\/ld\+json">).*?(<\/script>)/s, (_, open, close) => open + compact(pageSchema) + close)
+    .replace('</h1>', '</h1><p lang="en">' + tagline + '</p>')
+    .replace('<aside class="note">', '<aside class="note">' + freeDownload[language] + ' ')
+    .replace('</main>',
     '<section><h2>' + navLabels[language][2] + '</h2><nav aria-label="' + navLabels[language][1] + '">' +
-    links(language, [1, 2, 3, 4, 5]) + '</nav></section></main>')
+    links(language, availablePages(language).slice(1)) + '</nav></section></main>')
     .replace(/ · Google Play release 1\.20\.0| · Google Play公開版：1\.20\.0| · Google Play সংস্করণ 1\.20\.0/g, ''));
-  for (const page of [1, 2, 3, 4, 5]) {
+  for (const page of availablePages(language).slice(1)) {
     const path = url(page, language);
     const canonical = site + path;
     const title = titles[language][page];
-    const description = page === 1 ? engineSummary[language] : page === 2 ? features[language][0] : page === 5 ? questions[language].join(' ') : scope[language];
+    const description = page === 6 ? guide[lang].description : page === 1 ? engineSummary[language] : page === 2 ? features[language][0] : page === 5 ? questions[language].join(' ') : scope[language];
     const faq = questions[language].map((name, i) => ({
       '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text: answer(language)[i] },
     }));
@@ -89,6 +108,7 @@ for (const [language, lang] of locales.entries()) {
       2: paragraphs(features[language]),
       3: paragraphs([scope[language], ...tech[language]]) + '<p>' + links(language, [1, 4]) + '</p>',
       4: '<h2>1.20.3 · Google Play · 2026-11-25</h2>' + paragraphs([features[language][2], scope[language], release[language]]),
+      6: guide[lang]?.sections.map(([heading, body]) => '<section><h2>' + heading + '</h2><p>' + body + '</p></section>').join(''),
       5: faq.map(item => '<section><h2>' + item.name + '</h2><p>' + item.acceptedAnswer.text + '</p></section>').join('\n'),
     };
     await mkdir(join('dist', path), { recursive: true });
@@ -113,7 +133,7 @@ ${alternate(page)}
 <body>
 <header><a href="${landing}">Nihongo Path Books</a><nav aria-label="${navLabels[language][0]}">${languages(page)}</nav></header>
 <main><h1>${title}</h1>${sections[page]}</main>
-<footer><nav aria-label="${navLabels[language][1]}">${links(language, [0, 1, 2, 3, 4, 5].filter(i => i !== page))}</nav></footer>
+<footer><nav aria-label="${navLabels[language][1]}">${links(language, availablePages(language).filter(i => i !== page))}</nav></footer>
 </body>
 </html>
 `);
@@ -123,9 +143,9 @@ ${alternate(page)}
 const sitemap = await readFile('public/sitemap.xml', 'utf8');
 const entries = routes.slice(1).flatMap((_, index) => {
   const page = index + 1;
-  const alternates = [...locales, 'x-default'].map((lang, i) =>
-    '<xhtml:link rel="alternate" hreflang="' + lang + '" href="' + site + url(page, i === 3 ? 1 : i) + '"/>').join('');
-  return locales.map((_, i) => '<url><loc>' + site + url(page, i) + '</loc>' + alternates + '</url>');
+  const alternates = [...localizedRoutes(page), ['x-default', 1]].map(([lang, i]) =>
+    '<xhtml:link rel="alternate" hreflang="' + lang + '" href="' + site + url(page, i) + '"/>').join('');
+  return localizedRoutes(page).map(([, i]) => '<url><loc>' + site + url(page, i) + '</loc>' + alternates + '</url>');
 });
 await write('sitemap.xml', sitemap.replace('<urlset ', '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" ')
   .replace('</urlset>', entries.join('\n') + '\n</urlset>'));
@@ -139,5 +159,5 @@ const appFacts = [
 ];
 await write('llms.txt', '# DevNazu · Nihongo Path Books\n\n> Official reference for an Android app that teaches Japanese with Bengali explanations.\n\n## App facts\n\n' +
   appFacts.join('\n') + '\n\n## Official documentation\n\n' +
-  titles[1].map((title, i) => '- ' + title + ': ' + locales.map((lang, j) => `[${languageNames[j]}](${site}${url(i, j)})`).join(' · ')).join('\n') +
+  titles[1].map((title, i) => '- ' + title + ': ' + localizedRoutes(i).map(([, j]) => `[${languageNames[j]}](${site}${url(i, j)})`).join(' · ')).join('\n') +
   '\n\n## Store\n\n- [Google Play](' + play + ')\n');
