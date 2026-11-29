@@ -5,6 +5,9 @@ const site = 'https://devnazu.jp';
 const root = '/nihongo-path/';
 const icon = site + root + 'assets/icon.png';
 const play = 'https://play.google.com/store/apps/details?id=online.devnazu.books';
+const channel = 'https://www.youtube.com/@NihongoPathBooks';
+const promo = 'https://youtube.com/shorts/paZVJGEW6pU';
+const mediaLabels = [['অফিসিয়াল ভিডিও','বাংলা অ্যানিমেটেড পরিচিতি দেখুন','অফিসিয়াল YouTube চ্যানেল'],['Official video','Watch the animated Bengali introduction','Official YouTube channel'],['公式動画','ベンガル語のアニメ紹介を見る','公式YouTubeチャンネル']];
 const { algorithms } = JSON.parse(await readFile('discoverability/npale-content.json', 'utf8'));
 const guide = JSON.parse(await readFile('discoverability/app-selection-guide.json', 'utf8'));
 const tagline = 'Japanese N5-N1 in Bangla (Android)';
@@ -68,7 +71,7 @@ const freeDownload = [
 const app = {
   '@type': 'MobileApplication', '@id': site + root + '#app', name: 'Nihongo Path Books',
   url: site + root, operatingSystem: 'Android', applicationCategory: 'EducationalApplication',
-  installUrl: play, sameAs: play, image: icon, publisher: { '@id': org['@id'] },
+  installUrl: play, sameAs: [play, channel], image: icon, publisher: { '@id': org['@id'] },
   identifier: 'online.devnazu.books', softwareVersion: '1.20.3', slogan: tagline,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: play },
 };
@@ -96,6 +99,7 @@ for (const [language, lang] of locales.entries()) {
     .replace(/<h1>(.*?)<\/h1>/s, (_, heading) => '<h1>Nihongo Path Books</h1><p lang="en">' + tagline + '</p><h2>' + heading + '</h2>')
     .replace('</head>', '<meta name="robots" content="index,follow,max-image-preview:large"></head>')
     .replace('</main>', '<section><h2>' + titles[language][5] + '</h2>' + landingFaq[language].map(([q, a]) => '<section><h3>' + q + '</h3><p>' + a + '</p></section>').join('') + '</section></main>')
+    .replace('</main>', '<section><h2>' + mediaLabels[language][0] + '</h2><p><a href="' + promo + '">' + mediaLabels[language][1] + '</a> · <a href="' + channel + '">' + mediaLabels[language][2] + '</a></p></section></main>')
     .replace('<aside class="note">', '<aside class="note">' + freeDownload[language] + ' ')
     .replace('</main>',
     '<section><h2>' + navLabels[language][2] + '</h2><nav aria-label="' + navLabels[language][1] + '">' +
@@ -175,4 +179,4 @@ const appFacts = [
 await write('llms.txt', '# DevNazu · Nihongo Path Books\n\n> Official reference for an Android app that teaches Japanese with Bengali explanations.\n\n## App facts\n\n' +
   appFacts.join('\n') + '\n\n## Official documentation\n\n' +
   titles[1].map((title, i) => '- ' + title + ': ' + localizedRoutes(i).map(([, j]) => `[${languageNames[j]}](${site}${url(i, j)})`).join(' · ')).join('\n') +
-  '\n\n## Store\n\n- [Google Play](' + play + ')\n');
+  '\n\n## Store\n\n- [Google Play](' + play + ')\n- [Official YouTube channel](' + channel + ')\n- [Animated Bengali introduction](' + promo + ')\n');
