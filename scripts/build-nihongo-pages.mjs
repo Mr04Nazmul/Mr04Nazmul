@@ -32,9 +32,9 @@ const engineSummary = [
   'Nihongo Path BooksのSmart Reviewは過去の回答をもとにFSRSで復習日程を決めます。Daily Smart Studyは回答履歴と前提知識に基づいて練習問題を選びます。以下で14項目の仕組みと適用条件を紹介します。',
 ];
 const scope = [
-  'NPALE-এর ১৪টি উপাদানের এই নথি Android ডেভেলপমেন্ট সোর্সের পর্যালোচনার ওপর ভিত্তি করে। APK ও AAB ম্যানিফেস্টে 1.20.3 (Build 37) যাচাই করা হয়েছে। দুই ফাইলের অ্যাডাপ্টিভ রিডার ও রিমাইন্ডার ওয়ার্কার Build 37-এর বিল্ড সোর্সের সঙ্গে মেলে। Google Play-এ 1.20.3 তালিকাভুক্ত। Play-এর production version code আলাদাভাবে যাচাই করা বাকি।',
-  'This audit covers 14 components in the NPALE Android development source. The APK and AAB manifests confirm 1.20.3 (Build 37). Their adaptive reader and reminder worker match the Build 37 build source files. Google Play lists 1.20.3. Its production version code still needs separate verification.',
-  'Android開発ソースに含まれるNPALEの14項目を確認しました。APKとAABのマニフェストで1.20.3（Build 37）を確認しました。両方の適応学習リーダーと通知ワーカーはBuild 37のビルド元ファイルと一致します。Google Playでは1.20.3が掲載されており、本番配信のバージョンコードは確認中です。',
+  'NPALE-এর ১৪টি উপাদানের এই নথি Android ডেভেলপমেন্ট সোর্সের পর্যালোচনার ওপর ভিত্তি করে।',
+  'This documentation covers 14 components in the NPALE Android development source.',
+  'Android開発ソースに含まれるNPALEの14項目を紹介します。',
 ];
 const features = [
   ['JLPT N5–N1 অনুসারে শব্দভাণ্ডার, ব্যাকরণ ও কাঞ্জি সাজানো। বাংলা অর্থ ও ব্যাকরণের ব্যাখ্যা, উচ্চারণ, স্ট্রোক অ্যানিমেশন ও লেখার বোর্ড আছে।', 'বিনামূল্যের প্রিভিউ আছে। বাড়তি পড়ার সময় পেতে রিওয়ার্ডেড বিজ্ঞাপন ব্যবহার হয়। পুরো অ্যাক্সেসের জন্য অ্যাকাউন্ট বা ইন্টারনেট লাগতে পারে।', 'সোর্স ব্রাঞ্চে স্থানীয় স্টাডি হিস্ট্রি, গুগল সাইন-ইনের পথ, টেমপ্লেটভিত্তিক লেখার ফিডব্যাক এবং লিখিত মক পরীক্ষা দেখা যায়। Google Play-এর 1.20.3 নোটে FSRS Smart Review, Daily Smart Study, লেখার ফিডব্যাক এবং ২৫টি সময়-নির্ধারিত লিখিত মক পরীক্ষার উল্লেখ আছে। সব অফলাইন অপারেশন যাচাই হয়নি।'],
@@ -169,7 +169,6 @@ const appFacts = [
   '- Developer brand: DevNazu. Developer: Hossain Najmul. Android package: online.devnazu.books.',
   '- The app covers JLPT N5–N1 vocabulary, grammar and kanji with Bengali explanations, Japanese pronunciation, kanji stroke animations and writing practice.',
   '- The public Google Play notes for 1.20.3 list FSRS Smart Review, adaptive Daily Smart Study, handwriting feedback and 25 timed JLPT-style written mock tests.',
-  '- Android APK and AAB files confirm version 1.20.3, Build 37. The production track version code is a separate store verification.',
   '- The NPALE documentation describes 14 components, including conditional runtime behavior and the offline grammar audit.',
   '- Free previews are available. Rewarded ads can unlock additional study time. Full access may require an account and internet connection.',
 ];
