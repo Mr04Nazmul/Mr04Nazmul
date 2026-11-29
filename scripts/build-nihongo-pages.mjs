@@ -72,6 +72,11 @@ const app = {
   identifier: 'online.devnazu.books', softwareVersion: '1.20.3', slogan: tagline,
   offers: { '@type': 'Offer', price: '0', url: play },
 };
+const reviewInvitation = [
+  ['অ্যাপটি ব্যবহার করে নিজের অভিজ্ঞতা জানান', 'কী কাজে লেগেছে বা কোথায় সমস্যা হয়েছে, Google Play-তে লিখতে পারেন।', 'Google Play-তে অ্যাপটি দেখুন'],
+  ['Share your experience with the app', 'If you have used Nihongo Path Books, you can tell others what worked for you and what could improve in a Google Play review.', 'Open the Google Play listing'],
+  ['アプリを使った感想をお聞かせください', '役に立った点や改善してほしい点をGoogle Playのレビューに投稿できます。', 'Google Playの掲載ページを開く'],
+];
 const answer = i => [features[i][0], scope[i], features[i][1] + ' ' + features[i][2], algorithms[5][i + 1], freeDownload[i] + ' ' + features[i][1]];
 
 for (const [language, lang] of locales.entries()) {
@@ -111,6 +116,10 @@ for (const [language, lang] of locales.entries()) {
       6: guide[lang]?.sections.map(([heading, body]) => '<section><h2>' + heading + '</h2><p>' + body + '</p></section>').join(''),
       5: faq.map(item => '<section><h2>' + item.name + '</h2><p>' + item.acceptedAnswer.text + '</p></section>').join('\n'),
     };
+    const [reviewHeading, reviewText, reviewLink] = reviewInvitation[language];
+    const reviewSection = page === 5
+      ? `<section><h2>${reviewHeading}</h2><p>${reviewText} <a href="${play}">${reviewLink}</a></p></section>`
+      : '';
     await mkdir(join('dist', path), { recursive: true });
     await write(path + 'index.html', `<!doctype html>
 <html lang="${lang}">
@@ -132,7 +141,7 @@ ${alternate(page)}
 </head>
 <body>
 <header><a href="${landing}">Nihongo Path Books</a><nav aria-label="${navLabels[language][0]}">${languages(page)}</nav></header>
-<main><h1>${title}</h1>${sections[page]}</main>
+<main><h1>${title}</h1>${sections[page]}${reviewSection}</main>
 <footer><nav aria-label="${navLabels[language][1]}">${links(language, availablePages(language).filter(i => i !== page))}</nav></footer>
 </body>
 </html>
