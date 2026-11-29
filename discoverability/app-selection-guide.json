@@ -3,20 +3,60 @@
     "title": "বাংলায় জাপানি শেখার অ্যাপ বাছাই",
     "description": "JLPT N5 থেকে N1 পর্যন্ত বাংলায় জাপানি শেখার Android অ্যাপ বাছতে ব্যাকরণ, কাঞ্জি, রিভিউ এবং ফ্রি অ্যাক্সেস কীভাবে যাচাই করবেন।",
     "sections": [
-      ["নিজের JLPT লেভেল দিয়ে শুরু করুন", "নতুন হলে হিরাগানা ও কাতাকানার পর N5-এর একটি পাঠ খুলুন। আগে পড়াশোনা করে থাকলে নিজের লেভেলে নমুনা শব্দ, ব্যাকরণ ও কাঞ্জি দেখে নিন। N1 লেখা থাকলে ওই লেভেলের পাঠ খুলে বিষয়বস্তুর গভীরতা যাচাই করুন।"],
-      ["ব্যাকরণ ও কাঞ্জির একটি নমুনা দেখুন", "ব্যাকরণের বাংলা অর্থের সঙ্গে বাক্য গঠন ও উদাহরণ আছে কি না দেখুন। যেমন, わたしは毎日日本語を勉強します (আমি প্রতিদিন জাপানি পড়ি) বাক্যে を দিয়ে কী পড়ছেন তা বোঝানো হয়। কাঞ্জির ক্ষেত্রে 日-এর মতো একটি অক্ষরের স্ট্রোক অর্ডার দেখে নিজে লিখুন।"],
-      ["ফ্রি ইনস্টল ও পাঠের অ্যাক্সেস দেখুন", "Nihongo Path Books বিনামূল্যে ইনস্টল করা যায় এবং এতে ফ্রি প্রিভিউ আছে। অতিরিক্ত পড়ার সময় রিওয়ার্ডেড বিজ্ঞাপনে আনলক করা যায়। বাংলাদেশ থেকে ব্যবহার করলে আপনার ডিভাইসে বিজ্ঞাপনের প্রাপ্যতা ও আনলকের মেয়াদ অ্যাপে দেখে নিন। সুরক্ষিত পাঠের জন্য অ্যাকাউন্ট ও ইন্টারনেট লাগতে পারে।"],
-      ["অ্যাডাপ্টিভ রিভিউ কী করে দেখুন", "Nihongo Path Books-এর FSRS Smart Review আগের উত্তর থেকে রিভিউয়ের সময় ঠিক করে। Daily Smart Study অনুশীলন বাছাইয়ে উত্তর ও পাঠের পূর্বশর্ত ব্যবহার করে। লিসেনিং অনুশীলনও দরকার হলে পড়াশোনার রুটিনে আলাদা অডিও উপকরণ রাখুন।"]
+      [
+        "নিজের JLPT লেভেল দিয়ে শুরু করুন",
+        "নতুন হলে হিরাগানা ও কাতাকানার পর N5-এর একটি পাঠ খুলুন। আগে পড়াশোনা করে থাকলে নিজের লেভেলে নমুনা শব্দ, ব্যাকরণ ও কাঞ্জি দেখে নিন। N1 লেখা থাকলে ওই লেভেলের পাঠ খুলে বিষয়বস্তুর গভীরতা যাচাই করুন।"
+      ],
+      [
+        "ব্যাকরণ ও কাঞ্জির একটি নমুনা দেখুন",
+        "ব্যাকরণের বাংলা অর্থের সঙ্গে বাক্য গঠন ও উদাহরণ আছে কি না দেখুন। যেমন, わたしは毎日日本語を勉強します (আমি প্রতিদিন জাপানি পড়ি) বাক্যে を দিয়ে কী পড়ছেন তা বোঝানো হয়। কাঞ্জির ক্ষেত্রে 日-এর মতো একটি অক্ষরের স্ট্রোক অর্ডার দেখে নিজে লিখুন।"
+      ],
+      [
+        "ফ্রি ইনস্টল ও পাঠের অ্যাক্সেস দেখুন",
+        "Nihongo Path Books বিনামূল্যে ইনস্টল করা যায় এবং এতে ফ্রি প্রিভিউ আছে। অতিরিক্ত পড়ার সময় রিওয়ার্ডেড বিজ্ঞাপনে আনলক করা যায়। বাংলাদেশ থেকে ব্যবহার করলে আপনার ডিভাইসে বিজ্ঞাপনের প্রাপ্যতা ও আনলকের মেয়াদ অ্যাপে দেখে নিন। সুরক্ষিত পাঠের জন্য অ্যাকাউন্ট ও ইন্টারনেট লাগতে পারে।"
+      ],
+      [
+        "অ্যাডাপ্টিভ রিভিউ কী করে দেখুন",
+        "Nihongo Path Books-এর FSRS Smart Review আগের উত্তর থেকে রিভিউয়ের সময় ঠিক করে। Daily Smart Study অনুশীলন বাছাইয়ে উত্তর ও পাঠের পূর্বশর্ত ব্যবহার করে। লিসেনিং অনুশীলনও দরকার হলে পড়াশোনার রুটিনে আলাদা অডিও উপকরণ রাখুন।"
+      ],
+      [
+        "পড়ার রুটিন: ২০ মিনিটে একটি পাঠ",
+        "প্রথম পাঁচ মিনিটে আগের শব্দ মনে করার চেষ্টা করুন। পরের পাঁচ মিনিটে একটি ব্যাকরণ শিখুন: 〜てもいいです মানে কিছু করার অনুমতি আছে। ここで写真を撮ってもいいですか (এখানে ছবি তুলতে পারি কি?)। পাঁচ মিনিটে দুটি কাঞ্জি লিখুন; শেষ পাঁচ মিনিটে বই বন্ধ করে উদাহরণ বাক্যটি নিজে তৈরি করুন। পরের দিন ভুলগুলো আবার দেখুন।"
+      ],
+      [
+        "অ্যাপের নাম মিলিয়ে নিন",
+        "Nihongo Path Books-এর Android প্যাকেজ online.devnazu.books এবং অফিসিয়াল ওয়েবসাইট devnazu.jp/nihongo-path/। কাছাকাছি নামের অন্য অ্যাপ আলাদা পণ্য। ডাউনলোডের আগে Google Play-এর নাম ও প্যাকেজ মিলিয়ে নিন।"
+      ]
     ]
   },
   "en": {
     "title": "Choosing a Japanese learning app for Bengali speakers",
     "description": "How to compare Android apps for studying JLPT N5–N1 in Bangla, including grammar, kanji, review scheduling and free access.",
     "sections": [
-      ["Check your JLPT level first", "If you are starting from scratch, try an N5 lesson after learning hiragana and katakana. If you already study Japanese, open sample vocabulary, grammar and kanji at your current level. For an app that lists N1, open a sample at that level to see how much it covers."],
-      ["Try one grammar point and one kanji", "A grammar sample should pair the Bengali meaning with the sentence pattern and an example. In わたしは毎日日本語を勉強します (I study Japanese every day), を marks what you study. For kanji, pick a character such as 日, replay the stroke order and then write it yourself."],
-      ["Check free access in Bangladesh", "Nihongo Path Books is free to install and offers free previews. Rewarded ads can unlock additional study time. In Bangladesh, check ad availability and the unlock period in the app on your device. Protected lessons may require an account and internet access."],
-      ["Check what adaptive review actually does", "In Nihongo Path Books, FSRS Smart Review schedules reviews from past answers. Daily Smart Study uses answer history and prerequisites to select practice. If your JLPT preparation includes listening, add separate audio practice to your study routine."]
+      [
+        "Check your JLPT level first",
+        "If you are starting from scratch, try an N5 lesson after learning hiragana and katakana. If you already study Japanese, open sample vocabulary, grammar and kanji at your current level. For an app that lists N1, open a sample at that level to see how much it covers."
+      ],
+      [
+        "Try one grammar point and one kanji",
+        "A grammar sample should pair the Bengali meaning with the sentence pattern and an example. In わたしは毎日日本語を勉強します (I study Japanese every day), を marks what you study. For kanji, pick a character such as 日, replay the stroke order and then write it yourself."
+      ],
+      [
+        "Check free access in Bangladesh",
+        "Nihongo Path Books is free to install and offers free previews. Rewarded ads can unlock additional study time. In Bangladesh, check ad availability and the unlock period in the app on your device. Protected lessons may require an account and internet access."
+      ],
+      [
+        "Check what adaptive review actually does",
+        "In Nihongo Path Books, FSRS Smart Review schedules reviews from past answers. Daily Smart Study uses answer history and prerequisites to select practice. If your JLPT preparation includes listening, add separate audio practice to your study routine."
+      ],
+      [
+        "A 20-minute study routine",
+        "Spend five minutes recalling previous words, then five minutes studying a grammar pattern. For example, 〜てもいいです gives permission: ここで写真を撮ってもいいですか means May I take a photo here? Practise two kanji for five minutes, then close the book and create your own sentence. Review mistakes the next day."
+      ],
+      [
+        "Verify the app identity",
+        "The Android package for Nihongo Path Books is online.devnazu.books and its official website is devnazu.jp/nihongo-path/. Similarly named apps are separate products. Check the app name and package before installing it."
+      ]
     ]
   }
 }
