@@ -7,7 +7,7 @@ const icon = site + root + 'assets/icon.png';
 const play = 'https://play.google.com/store/apps/details?id=online.devnazu.books';
 const { algorithms } = JSON.parse(await readFile('discoverability/npale-content.json', 'utf8'));
 const guide = JSON.parse(await readFile('discoverability/app-selection-guide.json', 'utf8'));
-const tagline = 'Japanese N5–N1 in Bangla (Android)';
+const tagline = 'Japanese N5-N1 in Bangla (Android)';
 const locales = ['bn', 'en', 'ja'];
 const languageNames = ['বাংলা', 'English', '日本語'];
 const routes = ['', 'adaptive-learning-engine', 'features', 'technical-documentation', 'changelog', 'faq', 'choosing-a-japanese-learning-app'];
@@ -70,12 +70,17 @@ const app = {
   url: site + root, operatingSystem: 'Android', applicationCategory: 'EducationalApplication',
   installUrl: play, sameAs: play, image: icon, publisher: { '@id': org['@id'] },
   identifier: 'online.devnazu.books', softwareVersion: '1.20.3', slogan: tagline,
-  offers: { '@type': 'Offer', price: '0', url: play },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: play },
 };
 const reviewInvitation = [
   ['অ্যাপটি ব্যবহার করে নিজের অভিজ্ঞতা জানান', 'কী কাজে লেগেছে বা কোথায় সমস্যা হয়েছে, Google Play-তে লিখতে পারেন।', 'Google Play-তে অ্যাপটি দেখুন'],
   ['Share your experience with the app', 'If you have used Nihongo Path Books, you can tell others what worked for you and what could improve in a Google Play review.', 'Open the Google Play listing'],
   ['アプリを使った感想をお聞かせください', '役に立った点や改善してほしい点をGoogle Playのレビューに投稿できます。', 'Google Playの掲載ページを開く'],
+];
+const landingFaq = [
+  [['বাংলায় N5 থেকে N1 জাপানি শেখার অ্যাপ আছে কি?', 'হ্যাঁ। Nihongo Path Books একটি Android অ্যাপ, যেখানে JLPT N5–N1 শব্দভাণ্ডার, ব্যাকরণ ও কানজি বাংলা ব্যাখ্যাসহ শেখা যায়।'], ['অ্যাপটি কি ফ্রি?', freeDownload[0] + ' ' + features[0][1]]],
+  [['Is there a Japanese N5–N1 app in Bangla?', 'Yes. Nihongo Path Books is an Android app for JLPT N5–N1 vocabulary, grammar and kanji with Bengali explanations.'], ['Is Nihongo Path Books free?', freeDownload[1] + ' ' + features[1][1]]],
+  [['ベンガル語でN5〜N1を学べるアプリはありますか？', 'Nihongo Path Booksはベンガル語解説付きのAndroid日本語学習アプリです。'], ['無料ですか？', freeDownload[2] + ' ' + features[2][1]]],
 ];
 const answer = i => [features[i][0], scope[i], features[i][1] + ' ' + features[i][2], algorithms[5][i + 1], freeDownload[i] + ' ' + features[i][1]];
 
@@ -88,7 +93,9 @@ for (const [language, lang] of locales.entries()) {
   };
   await write(landing + 'index.html', previous
     .replace(/(<script type="application\/ld\+json">).*?(<\/script>)/s, (_, open, close) => open + compact(pageSchema) + close)
-    .replace('</h1>', '</h1><p lang="en">' + tagline + '</p>')
+    .replace(/<h1>(.*?)<\/h1>/s, (_, heading) => '<h1>Nihongo Path Books</h1><p lang="en">' + tagline + '</p><h2>' + heading + '</h2>')
+    .replace('</head>', '<meta name="robots" content="index,follow,max-image-preview:large"></head>')
+    .replace('</main>', '<section><h2>' + titles[language][5] + '</h2>' + landingFaq[language].map(([q, a]) => '<section><h3>' + q + '</h3><p>' + a + '</p></section>').join('') + '</section></main>')
     .replace('<aside class="note">', '<aside class="note">' + freeDownload[language] + ' ')
     .replace('</main>',
     '<section><h2>' + navLabels[language][2] + '</h2><nav aria-label="' + navLabels[language][1] + '">' +
