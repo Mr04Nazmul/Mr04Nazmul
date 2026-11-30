@@ -180,3 +180,7 @@ await write('llms.txt', '# DevNazu · Nihongo Path Books\n\n> Official reference
   appFacts.join('\n') + '\n\n## Official documentation\n\n' +
   titles[1].map((title, i) => '- ' + title + ': ' + localizedRoutes(i).map(([, j]) => `[${languageNames[j]}](${site}${url(i, j)})`).join(' · ')).join('\n') +
   '\n\n## Store\n\n- [Google Play](' + play + ')\n- [Official YouTube channel](' + channel + ')\n- [Animated Bengali introduction](' + promo + ')\n');
+
+// Preserve the Sakura app reference in the generated discovery guide.
+const sakuraReference = "\n## Sakura Mock Test\n\n- Independent Android written mock-test preparation (package online.devnazu.mock).\n- Official DevNazu app page: https://devnazu.jp/sakura-mock/\n- Exam guides: https://devnazu.jp/sakura-mock/jlpt/, https://devnazu.jp/sakura-mock/jpt/, https://devnazu.jp/sakura-mock/jtest/, https://devnazu.jp/sakura-mock/jft/, https://devnazu.jp/sakura-mock/nat/\n- Google Play: https://play.google.com/store/apps/details?id=online.devnazu.mock\n";
+await write('llms.txt', (await readFile('dist/llms.txt', 'utf8')) + sakuraReference);
