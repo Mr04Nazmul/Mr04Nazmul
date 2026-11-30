@@ -253,7 +253,11 @@ try {
     assert.equal(await page.locator('main img').count(), 1, 'About page uses one portrait');
     assert.equal(await page.locator('main img').getAttribute('src'), '/assets/hossain-najmul-cartoon.webp');
     await page.locator('main img').evaluate(img => img.decode());
-    assert.equal(await page.getByRole('link', {name:'Google Play', exact:true}).getAttribute('href'), 'https://play.google.com/store/apps/details?id=online.devnazu.books');
+    const booksCard = page.locator('article.panel').filter({has:page.getByRole('heading',{name:'Nihongo Path Books',exact:true})});
+    const sakuraCard = page.locator('article.panel').filter({has:page.getByRole('heading',{name:'Sakura Mock Test',exact:true})});
+    assert.equal(await booksCard.getByRole('link',{name:'Google Play',exact:true}).getAttribute('href'),'https://play.google.com/store/apps/details?id=online.devnazu.books');
+    assert.equal(await sakuraCard.getByRole('link',{name:'Google Play',exact:true}).getAttribute('href'),'https://play.google.com/store/apps/details?id=online.devnazu.mock');
+    assert.equal(await sakuraCard.getByRole('link',{name:'App details',exact:true}).getAttribute('href'),'/sakura-mock/');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.deepEqual(axe.violations.map(x=>x.id), []);
