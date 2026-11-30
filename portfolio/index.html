@@ -299,6 +299,41 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://devnazu.jp/" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://devnazu.jp/#person", "name": "Hossain Najmul", "url": "https://devnazu.jp/", "image": {"@type": "ImageObject", "url": "https://devnazu.jp/images/hossain-najmul.webp", "width": 1032, "height": 1308}, "jobTitle": "Software Developer & Creator of DevNazu", "description": "Software and Android app developer behind DevNazu.", "sameAs": ["https://github.com/Mr04Nazmul"], "knowsAbout": ["Android app development", "Software development", "Japanese language learning apps"]}, {"@type": "WebSite", "@id": "https://devnazu.jp/#website", "url": "https://devnazu.jp/", "name": "DevNazu", "alternateName": "Hossain Najmul | DevNazu", "publisher": {"@id": "https://devnazu.jp/#person"}}]}</script>
+
+<style>
+.tm-card{border-radius:22px;padding:22px;margin:0 0 18px}
+.tm-label{font-family:"Space Grotesk",Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-bright);margin-bottom:10px}
+.tm-addr-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tm-addr{flex:1 1 240px;font-size:16.5px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;word-break:break-all}
+.tm-custom{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tm-input{flex:1 1 240px;font:inherit;font-size:14.5px;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid var(--line-strong);border-radius:999px;padding:11px 16px;outline:none}
+.tm-input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(217,119,6,.18)}
+.tm-status{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
+.tm-status i{width:9px;height:9px;border-radius:50%;background:#d97706;display:inline-block}
+.tm-status.ok i{background:#16a34a}.tm-status.err i{background:#dc2626}
+.tm-history{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tm-history:empty{display:none}
+.tm-chip{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.62);color:var(--ink2);cursor:pointer}
+.tm-chip:hover{border-color:var(--amber)}
+.tm-inbox-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.tm-inbox-head h3,.tm-card h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.tm-row{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--line);padding:13px 4px;cursor:pointer;font:inherit}
+.tm-row:first-child{border-top:none}
+.tm-row:hover{background:rgba(255,244,230,.5)}
+.tm-row-main{flex:1;min-width:0}
+.tm-row-from{font-weight:700;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-row-subj{font-size:14px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-row-date{font-size:12px;color:var(--muted2);white-space:nowrap}
+.tm-codechip{font-size:12px;font-weight:800;color:#1f1100;background:linear-gradient(120deg,#fbbf24,#f59e0b);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tm-empty{color:var(--muted);font-size:14.5px;margin:8px 0}
+.tm-msg-subject{margin:14px 0 4px;font-size:21px;line-height:1.3}
+.tm-msg-meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.tm-code{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(251,191,36,.18),rgba(249,115,22,.12));border:1px solid rgba(217,119,6,.35);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.tm-code span{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-soft)}
+.tm-code strong{font-size:24px;letter-spacing:.14em;color:var(--ink)}
+.tm-msg-body{font-size:14.5px;line-height:1.65;color:var(--ink2);white-space:pre-wrap;word-break:break-word;max-height:520px;overflow:auto}
+.tm-note{color:var(--muted);font-size:13.5px;line-height:1.65;max-width:640px;margin:4px 0 30px}
+</style>
 </head>
 <body>
 <div id="progressBar" aria-hidden="true"></div>
@@ -315,6 +350,7 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
       <a href="#/projects" data-nav="projects">Projects</a>
       <a href="#/toolkit" data-nav="toolkit">Toolkit</a>
       <a href="#/contact" data-nav="contact">Contact</a>
+      <a href="#/tempmail" data-nav="tempmail">Temp Mail</a>
       <span class="jst-clock" title="Japan time"><i></i><span>JAPAN</span><b id="japanClock">--:--:--</b></span>
     </nav>
   </div>
@@ -348,6 +384,7 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
         <a class="xcard panel rv" href="#/profile"><span class="idx">02 — Profile</span><h3>Developer Profile</h3><p>Full profile — role, bio, facts, toolkit summary and social links in one place.</p><span class="go">Open profile →</span></a>
         <a class="xcard panel rv" href="#/projects"><span class="idx">03 — Projects</span><h3>Ideas, out in the world</h3><p>NAZU Token, NAZORIX, Receipt AI and Nihongo Path Books — each on its own page.</p><span class="go">See projects →</span></a>
         <a class="xcard panel rv" href="#/toolkit"><span class="idx">04 — Toolkit</span><h3>What I build with</h3><p>Web, Android, AI, data and Web3 — the full toolkit, grouped.</p><span class="go">Open toolkit →</span></a>
+        <a class="xcard panel rv" href="#/tempmail"><span class="idx">05 — Temp Mail</span><h3>Free temporary email</h3><p>Get a disposable inbox in one tap — receive sign-up mails and verification codes, no account needed.</p><span class="go">Open temp mail →</span></a>
       </div>
     </section>
   </div>
@@ -425,6 +462,42 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
   <!-- CONTACT -->
   <div class="page" data-page="contact"><div class="page-head wrap"><h2>Let’s talk.</h2><p>Have a question about a project or an idea to share?</p></div><section class="wrap"><div class="contact-rows panel rv"><a class="crow" href="https://www.facebook.com/share/1D2k8nVuJH/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="what">Facebook</span><span><strong>Hossain Najmul on Facebook</strong><small>Get in touch or follow project updates.</small></span><span class="arr">Open</span></a></div></section></div>
 
+  <!-- TEMP MAIL -->
+  <div class="page" data-page="tempmail">
+    <div class="page-head wrap"><div class="kicker">Free tool — no sign-up</div><h2>Temp <span class="serif-accent grad">Mail.</span></h2><p>A disposable email address in one tap. Use it for sign-ups and verification codes — real mail arrives in the inbox below, refreshed automatically every 10 seconds.</p></div>
+    <section class="wrap">
+      <div class="panel tm-card">
+        <div class="tm-label">Your temporary address</div>
+        <div class="tm-addr-row">
+          <code class="tm-addr" id="tmAddr">…</code>
+          <button class="btn sm" type="button" id="tmCopyAddr">Copy</button>
+          <button class="btn sm primary" type="button" id="tmNewAddr">New address</button>
+        </div>
+        <div class="tm-custom">
+          <input class="tm-input" id="tmCustom" type="text" placeholder="Or pick your own name — e.g. mytest123" autocomplete="off" spellcheck="false">
+          <button class="btn sm" type="button" id="tmUseCustom">Use this name</button>
+        </div>
+        <div class="tm-status" id="tmStatus"><i></i><span>Connecting…</span></div>
+        <div class="tm-history" id="tmHistory"></div>
+      </div>
+
+      <div class="panel tm-card">
+        <div class="tm-inbox-head"><h3>Inbox</h3><button class="btn sm ghost" type="button" id="tmRefresh">Refresh now</button></div>
+        <div id="tmInbox" class="tm-inbox"><p class="tm-empty">Loading inbox…</p></div>
+      </div>
+
+      <div class="panel tm-card" id="tmMsgCard" hidden>
+        <button class="btn sm ghost" type="button" id="tmBack">← Back to inbox</button>
+        <h3 class="tm-msg-subject" id="tmMsgSubject"></h3>
+        <div class="tm-msg-meta" id="tmMsgMeta"></div>
+        <div class="tm-code" id="tmCode" hidden><span>Verification code</span><strong id="tmCodeVal"></strong><button class="btn sm primary" type="button" id="tmCopyCode">Copy code</button></div>
+        <div class="tm-msg-body" id="tmMsgBody"></div>
+      </div>
+
+      <p class="tm-note">Good to know: mail is kept for about 24 hours, and anyone who knows an address name can read its inbox — so use the random addresses for anything private. Some big sites block temporary-email domains; if a code never arrives, that site is blocking it.</p>
+    </section>
+  </div>
+
   </main>
 <footer class="wrap site-footer">
   <div class="footer-inner"><span>© 2026 DevNazu · Hossain Najmul</span><span class="mono">Design · Build · Keep learning</span></div>
@@ -434,10 +507,10 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
 
 <script>
 (function(){
-  var PAGES={home:1,profile:1,projects:1,toolkit:1,contact:1,"project-nazu-token":1,"project-nazorix":1,"project-receipt-ai":1,"project-nihongo-path":1};
-  var TITLES={home:"DevNazu — Hossain Najmul | Developer in Japan",about:"About — DevNazu | Hossain Najmul",profile:"Developer Profile — DevNazu | Hossain Najmul",projects:"Projects — DevNazu | Hossain Najmul",toolkit:"Toolkit — DevNazu | Hossain Najmul",contact:"Contact — DevNazu | Hossain Najmul","project-nazu-token":"NAZU Token — Projects | DevNazu","project-nazorix":"NAZORIX — Projects | DevNazu","project-receipt-ai":"Receipt AI — Projects | DevNazu","project-nihongo-path":"Nihongo Path Books — Projects | DevNazu"};
+  var PAGES={home:1,profile:1,projects:1,toolkit:1,contact:1,tempmail:1,"project-nazu-token":1,"project-nazorix":1,"project-receipt-ai":1,"project-nihongo-path":1};
+  var TITLES={home:"DevNazu — Hossain Najmul | Developer in Japan",about:"About — DevNazu | Hossain Najmul",profile:"Developer Profile — DevNazu | Hossain Najmul",projects:"Projects — DevNazu | Hossain Najmul",toolkit:"Toolkit — DevNazu | Hossain Najmul",contact:"Contact — DevNazu | Hossain Najmul",tempmail:"Temp Mail — DevNazu | Free Temporary Email","project-nazu-token":"NAZU Token — Projects | DevNazu","project-nazorix":"NAZORIX — Projects | DevNazu","project-receipt-ai":"Receipt AI — Projects | DevNazu","project-nihongo-path":"Nihongo Path Books — Projects | DevNazu"};
   var NAVMAP={"project-nazu-token":"projects","project-nazorix":"projects","project-receipt-ai":"projects","project-nihongo-path":"projects"};
-  var CRUMB={home:"Home",about:"About",profile:"Developer Profile",projects:"Projects",toolkit:"Toolkit",contact:"Contact","project-nazu-token":"NAZU Token","project-nazorix":"NAZORIX","project-receipt-ai":"Receipt AI","project-nihongo-path":"Nihongo Path Books"};
+  var CRUMB={home:"Home",about:"About",profile:"Developer Profile",projects:"Projects",toolkit:"Toolkit",contact:"Contact",tempmail:"Temp Mail","project-nazu-token":"NAZU Token","project-nazorix":"NAZORIX","project-receipt-ai":"Receipt AI","project-nihongo-path":"Nihongo Path Books"};
   var LEGACY={work:"projects",skills:"toolkit",hello:"contact",achievements:"about",top:"home"};
   /* Scroll progress + back to top — defined before route() runs */
   var bar=document.getElementById("progressBar"), back=document.getElementById("backTop");
@@ -723,6 +796,79 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
   reduced.addEventListener('change', syncMotion);
   document.addEventListener('visibilitychange', syncMotion);
   syncMotion();
+})();
+</script>
+
+<script>
+(function(){
+  var PROXY="https://devnazu-temp-mail.devnazu.workers.dev/md";
+  var DIRECT="https://api.maildrop.cc/graphql/v2";
+  var LS="realtempmail.v2";
+  var WORDS=["sakura","tokyo","kobe","dhaka","river","tiger","mango","monsoon","bazar","padma","hilsha","rickshaw","cha","bhai","nazu","dev","mail","inbox","quick"];
+  var addr="", timer=null, started=false;
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function randName(){var w=WORDS[Math.floor(Math.random()*WORDS.length)];var c="abcdefghijklmnopqrstuvwxyz0123456789";var s="";for(var i=0;i<10;i++)s+=c[Math.floor(Math.random()*c.length)];return w+s}
+  function mailbox(){return addr.split("@")[0]}
+  function history(){try{var h=JSON.parse(localStorage.getItem(LS)||"[]");return Array.isArray(h)?h.filter(function(x){return typeof x==="string"}):[]}catch(e){return[]}}
+  function saveHistory(){var h=history().filter(function(x){return x!==addr});h.unshift(addr);localStorage.setItem(LS,JSON.stringify(h.slice(0,8)));renderHistory()}
+  function renderHistory(){var box=$("tmHistory");if(!box)return;var h=history().filter(function(x){return x!==addr});box.innerHTML=h.map(function(x){return '<button type="button" class="tm-chip" data-addr="'+esc(x)+'">'+esc(x)+"</button>"}).join("");var chips=box.querySelectorAll(".tm-chip");for(var i=0;i<chips.length;i++)chips[i].addEventListener("click",function(){setAddr(this.getAttribute("data-addr"))})}
+  function setStatus(txt,cls){var el=$("tmStatus");if(!el)return;el.className="tm-status "+(cls||"");el.querySelector("span").textContent=txt}
+  function gql(url,query,variables){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:query,variables:variables})}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){if(j.errors)throw new Error("API error");return j.data})}
+  function api(query,variables){return gql(PROXY,query,variables).catch(function(){return gql(DIRECT,query,variables)})}
+  function findCode(text){if(!text)return null;var m=String(text).match(/(?:code|otp|verification|passcode|pin)[^0-9]{0,24}(\d{4,8})/i);if(m)return m[1];m=String(text).match(/\b(\d{6})\b/);if(m)return m[1];m=String(text).match(/\b(\d{4,8})\b/);return m?m[1]:null}
+  function setAddr(a){addr=a;$("tmAddr").textContent=a;saveHistory();$("tmMsgCard").hidden=true;loadInbox()}
+  function newAddr(){setAddr(randName()+"@maildrop.cc")}
+  function loadInbox(){
+    if(!addr)return;
+    api("query($m:String!){inbox(mailbox:$m){id headerfrom subject date}}",{m:mailbox()}).then(function(d){
+      setStatus("Live — auto-refresh every 10 seconds","ok");
+      var list=(d&&d.inbox)||[];
+      var box=$("tmInbox");
+      if(!list.length){box.innerHTML='<p class="tm-empty">No mail yet. Send a test mail to this address — it should appear within seconds.</p>';return}
+      box.innerHTML=list.map(function(m){
+        var code=findCode(m.subject||"");
+        return '<button type="button" class="tm-row" data-id="'+esc(m.id)+'"><span class="tm-row-main"><span class="tm-row-from">'+esc(m.headerfrom||"Unknown sender")+'</span><br><span class="tm-row-subj">'+esc(m.subject||"(no subject)")+'</span></span>'+(code?'<span class="tm-codechip">'+esc(code)+'</span>':"")+'<span class="tm-row-date">'+esc((m.date||"").slice(0,16).replace("T"," "))+"</span></button>"
+      }).join("");
+      var rows=box.querySelectorAll(".tm-row");
+      for(var i=0;i<rows.length;i++)rows[i].addEventListener("click",function(){openMsg(this.getAttribute("data-id"))});
+    }).catch(function(){setStatus("Could not reach the mail server — tap Refresh to retry.","err")});
+  }
+  function openMsg(id){
+    api("query($m:String!,$id:String!){message(mailbox:$m,id:$id){id headerfrom subject date html data}}",{m:mailbox(),id:id}).then(function(d){
+      var m=d&&d.message;if(!m)return;
+      $("tmMsgCard").hidden=false;
+      $("tmMsgSubject").textContent=m.subject||"(no subject)";
+      $("tmMsgMeta").textContent="From: "+(m.headerfrom||"")+" · "+(m.date||"");
+      var raw=(m.data||"")+"\n"+(m.html||"").replace(/<[^>]+>/g," ");
+      var code=findCode((m.subject||"")+" "+raw);
+      var codeBox=$("tmCode");
+      if(code){codeBox.hidden=false;$("tmCodeVal").textContent=code}else{codeBox.hidden=true}
+      var body=(m.data||"").trim();
+      if(!body&&m.html)body=m.html.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");
+      $("tmMsgBody").textContent=body||"(This message has no readable text body.)";
+      $("tmMsgCard").scrollIntoView({behavior:"smooth",block:"start"});
+    }).catch(function(){setStatus("Could not open that message — try again.","err")});
+  }
+  function copyText(t,btn,label){function done(){if(!btn)return;var o=btn.textContent;btn.textContent="Copied ✓";setTimeout(function(){btn.textContent=o},1400)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done)}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}}
+  function pageOn(){var p=document.querySelector('.page[data-page="tempmail"]');return p&&p.classList.contains("on")}
+  function start(){
+    if(started)return;started=true;
+    var h=history();
+    addr=h.length?h[0]:randName()+"@maildrop.cc";
+    $("tmAddr").textContent=addr;saveHistory();loadInbox();
+    timer=setInterval(function(){if(pageOn())loadInbox()},10000);
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    $("tmCopyAddr").addEventListener("click",function(){copyText(addr,this)});
+    $("tmNewAddr").addEventListener("click",newAddr);
+    $("tmRefresh").addEventListener("click",loadInbox);
+    $("tmUseCustom").addEventListener("click",function(){var v=$("tmCustom").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,"");if(v.length<3){setStatus("Name needs at least 3 letters/numbers.","err");return}setAddr(v+"@maildrop.cc")});
+    $("tmBack").addEventListener("click",function(){$("tmMsgCard").hidden=true});
+    $("tmCopyCode").addEventListener("click",function(){copyText($("tmCodeVal").textContent,this)});
+    if(pageOn())start();
+    window.addEventListener("hashchange",function(){if(pageOn())start()});
+  });
 })();
 </script>
 </body>
