@@ -350,7 +350,7 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
       <a href="#/projects" data-nav="projects">Projects</a>
       <a href="#/toolkit" data-nav="toolkit">Toolkit</a>
       <a href="#/contact" data-nav="contact">Contact</a>
-      <a href="#/tempmail" data-nav="tempmail">Temp Mail</a>
+      <a href="#/nazumail" data-nav="nazumail">NazuMail</a>
       <span class="jst-clock" title="Japan time"><i></i><span>JAPAN</span><b id="japanClock">--:--:--</b></span>
     </nav>
   </div>
@@ -384,7 +384,7 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
         <a class="xcard panel rv" href="#/profile"><span class="idx">02 — Profile</span><h3>Developer Profile</h3><p>Full profile — role, bio, facts, toolkit summary and social links in one place.</p><span class="go">Open profile →</span></a>
         <a class="xcard panel rv" href="#/projects"><span class="idx">03 — Projects</span><h3>Ideas, out in the world</h3><p>NAZU Token, NAZORIX, Receipt AI and Nihongo Path Books — each on its own page.</p><span class="go">See projects →</span></a>
         <a class="xcard panel rv" href="#/toolkit"><span class="idx">04 — Toolkit</span><h3>What I build with</h3><p>Web, Android, AI, data and Web3 — the full toolkit, grouped.</p><span class="go">Open toolkit →</span></a>
-        <a class="xcard panel rv" href="#/tempmail"><span class="idx">05 — Temp Mail</span><h3>Free temporary email</h3><p>Get a disposable inbox in one tap — receive sign-up mails and verification codes, no account needed.</p><span class="go">Open temp mail →</span></a>
+        <a class="xcard panel rv" href="#/nazumail"><span class="idx">05 — NazuMail</span><h3>Free temporary email</h3><p>Get a disposable inbox in one tap — receive sign-up mails and verification codes, no account needed.</p><span class="go">Open NazuMail →</span></a>
       </div>
     </section>
   </div>
@@ -462,9 +462,9 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
   <!-- CONTACT -->
   <div class="page" data-page="contact"><div class="page-head wrap"><h2>Let’s talk.</h2><p>Have a question about a project or an idea to share?</p></div><section class="wrap"><div class="contact-rows panel rv"><a class="crow" href="https://www.facebook.com/share/1D2k8nVuJH/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="what">Facebook</span><span><strong>Hossain Najmul on Facebook</strong><small>Get in touch or follow project updates.</small></span><span class="arr">Open</span></a></div></section></div>
 
-  <!-- TEMP MAIL -->
-  <div class="page" data-page="tempmail">
-    <div class="page-head wrap"><div class="kicker">Free tool — no sign-up</div><h2>Temp <span class="serif-accent grad">Mail.</span></h2><p>A disposable email address in one tap. Use it for sign-ups and verification codes — real mail arrives in the inbox below, refreshed automatically every 10 seconds.</p></div>
+  <!-- DEVMAIL -->
+  <div class="page" data-page="nazumail">
+    <div class="page-head wrap"><div class="kicker">Free tool — no sign-up</div><h2>Dev<span class="serif-accent grad">Mail.</span></h2><p>A disposable email address in one tap. Use it for sign-ups and verification codes — real mail arrives in the inbox below, refreshed automatically every 10 seconds.</p></div>
     <section class="wrap">
       <div class="panel tm-card">
         <div class="tm-label">Your temporary address</div>
@@ -507,10 +507,10 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
 
 <script>
 (function(){
-  var PAGES={home:1,profile:1,projects:1,toolkit:1,contact:1,tempmail:1,"project-nazu-token":1,"project-nazorix":1,"project-receipt-ai":1,"project-nihongo-path":1};
-  var TITLES={home:"DevNazu — Hossain Najmul | Developer in Japan",about:"About — DevNazu | Hossain Najmul",profile:"Developer Profile — DevNazu | Hossain Najmul",projects:"Projects — DevNazu | Hossain Najmul",toolkit:"Toolkit — DevNazu | Hossain Najmul",contact:"Contact — DevNazu | Hossain Najmul",tempmail:"Temp Mail — DevNazu | Free Temporary Email","project-nazu-token":"NAZU Token — Projects | DevNazu","project-nazorix":"NAZORIX — Projects | DevNazu","project-receipt-ai":"Receipt AI — Projects | DevNazu","project-nihongo-path":"Nihongo Path Books — Projects | DevNazu"};
+  var PAGES={home:1,profile:1,projects:1,toolkit:1,contact:1,nazumail:1,"project-nazu-token":1,"project-nazorix":1,"project-receipt-ai":1,"project-nihongo-path":1};
+  var TITLES={home:"DevNazu — Hossain Najmul | Developer in Japan",about:"About — DevNazu | Hossain Najmul",profile:"Developer Profile — DevNazu | Hossain Najmul",projects:"Projects — DevNazu | Hossain Najmul",toolkit:"Toolkit — DevNazu | Hossain Najmul",contact:"Contact — DevNazu | Hossain Najmul",nazumail:"NazuMail — DevNazu | Free Temporary Email","project-nazu-token":"NAZU Token — Projects | DevNazu","project-nazorix":"NAZORIX — Projects | DevNazu","project-receipt-ai":"Receipt AI — Projects | DevNazu","project-nihongo-path":"Nihongo Path Books — Projects | DevNazu"};
   var NAVMAP={"project-nazu-token":"projects","project-nazorix":"projects","project-receipt-ai":"projects","project-nihongo-path":"projects"};
-  var CRUMB={home:"Home",about:"About",profile:"Developer Profile",projects:"Projects",toolkit:"Toolkit",contact:"Contact",tempmail:"Temp Mail","project-nazu-token":"NAZU Token","project-nazorix":"NAZORIX","project-receipt-ai":"Receipt AI","project-nihongo-path":"Nihongo Path Books"};
+  var CRUMB={home:"Home",about:"About",profile:"Developer Profile",projects:"Projects",toolkit:"Toolkit",contact:"Contact",nazumail:"NazuMail","project-nazu-token":"NAZU Token","project-nazorix":"NAZORIX","project-receipt-ai":"Receipt AI","project-nihongo-path":"Nihongo Path Books"};
   var LEGACY={work:"projects",skills:"toolkit",hello:"contact",achievements:"about",top:"home"};
   /* Scroll progress + back to top — defined before route() runs */
   var bar=document.getElementById("progressBar"), back=document.getElementById("backTop");
@@ -851,7 +851,7 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
     }).catch(function(){setStatus("Could not open that message — try again.","err")});
   }
   function copyText(t,btn,label){function done(){if(!btn)return;var o=btn.textContent;btn.textContent="Copied ✓";setTimeout(function(){btn.textContent=o},1400)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done)}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}}
-  function pageOn(){var p=document.querySelector('.page[data-page="tempmail"]');return p&&p.classList.contains("on")}
+  function pageOn(){var p=document.querySelector('.page[data-page="nazumail"]');return p&&p.classList.contains("on")}
   function start(){
     if(started)return;started=true;
     var h=history();
