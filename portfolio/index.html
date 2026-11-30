@@ -494,7 +494,7 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
         <div class="tm-msg-body" id="tmMsgBody"></div>
       </div>
 
-      <p class="tm-note">Good to know: mail is kept for about 24 hours, and anyone who knows an address name can read its inbox — so use the random addresses for anything private. Some big sites block temporary-email domains; if a code never arrives, that site is blocking it.</p>
+      <p class="tm-note">Good to know: addresses work on the devnazu.jp domain and mail is kept for 7 days. Anyone who knows an address name can read its inbox — so use the random addresses for anything private. Some big sites block temporary-email services; if a code never arrives, that site is likely blocking it.</p>
     </section>
   </div>
 
@@ -801,61 +801,54 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
 
 <script>
 (function(){
-  var PROXY="https://devnazu-temp-mail.devnazu.workers.dev/md";
-  var DIRECT="https://api.maildrop.cc/graphql/v2";
+  var API="https://devnazu-temp-mail.devnazu.workers.dev/inbox?address=";
+  var DOMAIN="@devnazu.jp";
   var LS="realtempmail.v2";
   var WORDS=["sakura","tokyo","kobe","dhaka","river","tiger","mango","monsoon","bazar","padma","hilsha","rickshaw","cha","bhai","nazu","dev","mail","inbox","quick"];
-  var addr="", timer=null, started=false;
+  var addr="", timer=null, started=false, cache=[];
   function $(id){return document.getElementById(id)}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function randName(){var w=WORDS[Math.floor(Math.random()*WORDS.length)];var c="abcdefghijklmnopqrstuvwxyz0123456789";var s="";for(var i=0;i<10;i++)s+=c[Math.floor(Math.random()*c.length)];return w+s}
-  function mailbox(){return addr.split("@")[0]}
-  function history(){try{var h=JSON.parse(localStorage.getItem(LS)||"[]");return Array.isArray(h)?h.filter(function(x){return typeof x==="string"}):[]}catch(e){return[]}}
+  function history(){try{var h=JSON.parse(localStorage.getItem(LS)||"[]");return Array.isArray(h)?h.filter(function(x){return typeof x==="string"&&x.indexOf(DOMAIN)>-1}):[]}catch(e){return[]}}
   function saveHistory(){var h=history().filter(function(x){return x!==addr});h.unshift(addr);localStorage.setItem(LS,JSON.stringify(h.slice(0,8)));renderHistory()}
   function renderHistory(){var box=$("tmHistory");if(!box)return;var h=history().filter(function(x){return x!==addr});box.innerHTML=h.map(function(x){return '<button type="button" class="tm-chip" data-addr="'+esc(x)+'">'+esc(x)+"</button>"}).join("");var chips=box.querySelectorAll(".tm-chip");for(var i=0;i<chips.length;i++)chips[i].addEventListener("click",function(){setAddr(this.getAttribute("data-addr"))})}
   function setStatus(txt,cls){var el=$("tmStatus");if(!el)return;el.className="tm-status "+(cls||"");el.querySelector("span").textContent=txt}
-  function gql(url,query,variables){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:query,variables:variables})}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){if(j.errors)throw new Error("API error");return j.data})}
-  function api(query,variables){return gql(PROXY,query,variables).catch(function(){return gql(DIRECT,query,variables)})}
   function findCode(text){if(!text)return null;var m=String(text).match(/(?:code|otp|verification|passcode|pin)[^0-9]{0,24}(\d{4,8})/i);if(m)return m[1];m=String(text).match(/\b(\d{6})\b/);if(m)return m[1];m=String(text).match(/\b(\d{4,8})\b/);return m?m[1]:null}
   function setAddr(a){addr=a;$("tmAddr").textContent=a;saveHistory();$("tmMsgCard").hidden=true;loadInbox()}
-  function newAddr(){setAddr(randName()+"@maildrop.cc")}
+  function newAddr(){setAddr(randName()+DOMAIN)}
   function loadInbox(){
     if(!addr)return;
-    api("query($m:String!){inbox(mailbox:$m){id headerfrom subject date}}",{m:mailbox()}).then(function(d){
+    fetch(API+encodeURIComponent(addr)).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){
       setStatus("Live — auto-refresh every 10 seconds","ok");
-      var list=(d&&d.inbox)||[];
+      cache=(j&&j.messages)||[];
       var box=$("tmInbox");
-      if(!list.length){box.innerHTML='<p class="tm-empty">No mail yet. Send a test mail to this address — it should appear within seconds.</p>';return}
-      box.innerHTML=list.map(function(m){
-        var code=findCode(m.subject||"");
-        return '<button type="button" class="tm-row" data-id="'+esc(m.id)+'"><span class="tm-row-main"><span class="tm-row-from">'+esc(m.headerfrom||"Unknown sender")+'</span><br><span class="tm-row-subj">'+esc(m.subject||"(no subject)")+'</span></span>'+(code?'<span class="tm-codechip">'+esc(code)+'</span>':"")+'<span class="tm-row-date">'+esc((m.date||"").slice(0,16).replace("T"," "))+"</span></button>"
+      if(!cache.length){box.innerHTML='<p class="tm-empty">No mail yet. Send a test mail to this address — it should appear within seconds.</p>';return}
+      box.innerHTML=cache.map(function(m){
+        var code=findCode((m.subject||"")+" "+(m.body||m.text||""));
+        return '<button type="button" class="tm-row" data-id="'+esc(m.id)+'"><span class="tm-row-main"><span class="tm-row-from">'+esc(m.from||"Unknown sender")+'</span><br><span class="tm-row-subj">'+esc(m.subject||"(no subject)")+'</span></span>'+(code?'<span class="tm-codechip">'+esc(code)+'</span>':"")+'<span class="tm-row-date">'+esc((m.date||"").slice(0,16).replace("T"," "))+"</span></button>"
       }).join("");
       var rows=box.querySelectorAll(".tm-row");
       for(var i=0;i<rows.length;i++)rows[i].addEventListener("click",function(){openMsg(this.getAttribute("data-id"))});
     }).catch(function(){setStatus("Could not reach the mail server — tap Refresh to retry.","err")});
   }
   function openMsg(id){
-    api("query($m:String!,$id:String!){message(mailbox:$m,id:$id){id headerfrom subject date html data}}",{m:mailbox(),id:id}).then(function(d){
-      var m=d&&d.message;if(!m)return;
-      $("tmMsgCard").hidden=false;
-      $("tmMsgSubject").textContent=m.subject||"(no subject)";
-      $("tmMsgMeta").textContent="From: "+(m.headerfrom||"")+" · "+(m.date||"");
-      var raw=(m.data||"")+"\n"+(m.html||"").replace(/<[^>]+>/g," ");
-      var code=findCode((m.subject||"")+" "+raw);
-      var codeBox=$("tmCode");
-      if(code){codeBox.hidden=false;$("tmCodeVal").textContent=code}else{codeBox.hidden=true}
-      var body=(m.data||"").trim();
-      if(!body&&m.html)body=m.html.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");
-      $("tmMsgBody").textContent=body||"(This message has no readable text body.)";
-      $("tmMsgCard").scrollIntoView({behavior:"smooth",block:"start"});
-    }).catch(function(){setStatus("Could not open that message — try again.","err")});
+    var m=null;for(var i=0;i<cache.length;i++)if(String(cache[i].id)===String(id))m=cache[i];
+    if(!m)return;
+    $("tmMsgCard").hidden=false;
+    $("tmMsgSubject").textContent=m.subject||"(no subject)";
+    $("tmMsgMeta").textContent="From: "+(m.from||"")+" · "+(m.date||"");
+    var code=findCode((m.subject||"")+" "+(m.body||m.text||""));
+    var codeBox=$("tmCode");
+    if(code){codeBox.hidden=false;$("tmCodeVal").textContent=code}else{codeBox.hidden=true}
+    $("tmMsgBody").textContent=(m.body||m.text||"").trim()||"(This message has no readable text body.)";
+    $("tmMsgCard").scrollIntoView({behavior:"smooth",block:"start"});
   }
-  function copyText(t,btn,label){function done(){if(!btn)return;var o=btn.textContent;btn.textContent="Copied ✓";setTimeout(function(){btn.textContent=o},1400)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done)}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}}
+  function copyText(t,btn){function done(){if(!btn)return;var o=btn.textContent;btn.textContent="Copied ✓";setTimeout(function(){btn.textContent=o},1400)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done)}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}}
   function pageOn(){var p=document.querySelector('.page[data-page="nazumail"]');return p&&p.classList.contains("on")}
   function start(){
     if(started)return;started=true;
     var h=history();
-    addr=h.length?h[0]:randName()+"@maildrop.cc";
+    addr=h.length?h[0]:randName()+DOMAIN;
     $("tmAddr").textContent=addr;saveHistory();loadInbox();
     timer=setInterval(function(){if(pageOn())loadInbox()},10000);
   }
@@ -863,7 +856,7 @@ h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
     $("tmCopyAddr").addEventListener("click",function(){copyText(addr,this)});
     $("tmNewAddr").addEventListener("click",newAddr);
     $("tmRefresh").addEventListener("click",loadInbox);
-    $("tmUseCustom").addEventListener("click",function(){var v=$("tmCustom").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,"");if(v.length<3){setStatus("Name needs at least 3 letters/numbers.","err");return}setAddr(v+"@maildrop.cc")});
+    $("tmUseCustom").addEventListener("click",function(){var v=$("tmCustom").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,"");if(v.length<3){setStatus("Name needs at least 3 letters/numbers.","err");return}setAddr(v+DOMAIN)});
     $("tmBack").addEventListener("click",function(){$("tmMsgCard").hidden=true});
     $("tmCopyCode").addEventListener("click",function(){copyText($("tmCodeVal").textContent,this)});
     if(pageOn())start();
