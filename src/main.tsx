@@ -176,10 +176,10 @@ function ReactivePortrait() {
     <a href="/about/" aria-label="About Hossain Najmul">
       <motion.img
         ref={imageRef}
-        src="/images/hossain-najmul.webp"
-        alt="Hossain Najmul – DevNazu Developer"
+        src="/assets/hossain-najmul-cartoon.webp"
+        alt="Cartoon portrait of Hossain Najmul – DevNazu Developer"
         width="80"
-        height="101"
+        height="103"
         style={{ borderRadius: 12, objectFit: "cover", transformPerspective: 500, rotateX, rotateY, rotateZ }}
       />
     </a>
